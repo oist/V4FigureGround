@@ -1,0 +1,48 @@
+TSKCCA solver (third-party)
+===========================
+
+This folder contains the MATLAB Two-Stage Kernel CCA (TSKCCA) solver
+used by F_myTSKCCA*.m. It is not the analysis code for this paper.
+
+Reference
+---------
+Yoshida K, Yoshimoto J, Doya K.
+Sparse kernel canonical correlation analysis for discovery of
+nonlinear interactions in high-dimensional data.
+BMC Bioinformatics 18, 108 (2017).
+https://bmcbioinformatics.biomedcentral.com/articles/10.1186/s12859-017-1543-x
+
+The original method README is in README.upstream.md.
+
+Files included (runtime)
+------------------------
+TSKCCA.m
+KCCA.m
+Fnorm.m
+getOptKernel.m
+MatDecomp_Sparse_nonneg.m
+BinarySearch.m
+l1_softth.m
+
+Local changes relative to the upstream solver
+---------------------------------------------
+These edits were made for numerical robustness and for this analysis.
+They are not part of the original TSKCCA paper code.
+
+TSKCCA.m
+- param.frovnormalization: optional Frobenius normalization of mixed
+  kernels before KCCA (does not change first-stage kernel weights).
+- repair_kernel_weights: replace non-finite / all-zero kernel weights.
+- extra outputs Ta, Tb (canonical projections).
+- non-finite HSIC entries in M set to 0.
+
+KCCA.m
+- if eigs fails, return zeros and warn instead of aborting.
+- pad missing eigenvectors if fewer than No_Prj are returned.
+
+getOptKernel.m
+- non-finite kernel / weight entries set to 0.
+- if all weights are zero, fall back to uniform weights.
+
+MatDecomp_Sparse_nonneg.m
+- guards for all-zero / non-finite matrices and zero-norm updates.
